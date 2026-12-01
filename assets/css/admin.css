@@ -1,0 +1,642 @@
+/* Swift Delivery Date for WooCommerce — Scoped SaaS Admin Dashboard Styles */
+
+.wedc-admin-wrap {
+	--wedc-ui-accent: #0f766e;
+	--wedc-ui-accent-hover: #0d5e58;
+	--wedc-ui-bg: #f8fafc;
+	--wedc-ui-surface: #ffffff;
+	--wedc-ui-border: #e2e8f0;
+	--wedc-ui-text: #0f172a;
+	--wedc-ui-muted: #64748b;
+
+	max-width: 1240px;
+	margin: 20px 20px 40px 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+	color: var(--wedc-ui-text);
+}
+
+.wedc-admin-wrap *,
+.wedc-admin-wrap *::before,
+.wedc-admin-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* Header */
+.wedc-admin-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px;
+	margin-bottom: 20px;
+	background: var(--wedc-ui-surface);
+	border: 1px solid var(--wedc-ui-border);
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.wedc-admin-header__brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.wedc-admin-logo {
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: #f0fdfa;
+	color: var(--wedc-ui-accent);
+	border: 1px solid rgba(15, 118, 110, 0.2);
+	flex-shrink: 0;
+}
+
+.wedc-admin-title-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.wedc-admin-title-row h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--wedc-ui-text);
+}
+
+.wedc-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	font-size: 11px;
+	font-weight: 600;
+	border-radius: 999px;
+	background: #f1f5f9;
+	color: #334155;
+	border: 1px solid #cbd5e1;
+}
+
+.wedc-admin-subtitle {
+	margin: 4px 0 0;
+	font-size: 13px;
+	color: var(--wedc-ui-muted);
+}
+
+/* Buttons */
+.wedc-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 10px 18px;
+	font-size: 13.5px;
+	font-weight: 600;
+	border-radius: 9px;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.wedc-btn--primary {
+	background: var(--wedc-ui-accent);
+	color: #ffffff;
+}
+
+.wedc-btn--primary:hover {
+	background: var(--wedc-ui-accent-hover);
+}
+
+.wedc-btn--ghost {
+	padding: 6px 12px;
+	font-size: 12.5px;
+	background: #ffffff;
+	color: var(--wedc-ui-text);
+	border-color: #cbd5e1;
+}
+
+.wedc-btn--ghost:hover {
+	background: #f8fafc;
+	border-color: #94a3b8;
+}
+
+/* Success Toast */
+.wedc-toast {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 16px;
+	margin-bottom: 20px;
+	border-radius: 10px;
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #065f46;
+	font-size: 13.5px;
+	font-weight: 500;
+}
+
+/* Split-Screen Grid */
+.wedc-admin-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.95fr);
+	gap: 24px;
+	align-items: start;
+}
+
+.wedc-admin-panels {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+/* Settings Panel Cards */
+.wedc-panel {
+	background: var(--wedc-ui-surface);
+	border: 1px solid var(--wedc-ui-border);
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.wedc-panel__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px 22px;
+	border-bottom: 1px solid #f1f5f9;
+	background: #fcfcfd;
+}
+
+.wedc-panel__head h2 {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--wedc-ui-text);
+}
+
+.wedc-panel__body {
+	padding: 20px 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+/* Fields */
+.wedc-field-row {
+	display: grid;
+	gap: 16px;
+}
+
+.wedc-field-row--2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.wedc-field-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wedc-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.wedc-field > label:not(.wedc-switch) {
+	font-size: 13px;
+	font-weight: 600;
+	color: #1e293b;
+}
+
+.wedc-field input[type="number"],
+.wedc-field input[type="text"],
+.wedc-field input[type="time"],
+.wedc-field select {
+	width: 100%;
+	min-height: 38px;
+	padding: 6px 12px;
+	font-size: 13.5px;
+	color: var(--wedc-ui-text);
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	box-shadow: none;
+}
+
+.wedc-field input:focus,
+.wedc-field select:focus {
+	outline: none;
+	border-color: var(--wedc-ui-accent);
+	box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.wedc-help {
+	font-size: 12px;
+	color: var(--wedc-ui-muted);
+	line-height: 1.4;
+}
+
+/* Toggle Switch */
+.wedc-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+	user-select: none;
+}
+
+.wedc-switch--block {
+	align-items: flex-start;
+	padding: 12px 14px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+}
+
+.wedc-switch input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.wedc-switch__track {
+	position: relative;
+	width: 38px;
+	height: 22px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	flex-shrink: 0;
+	margin-top: 1px;
+	transition: background-color 0.2s ease;
+}
+
+.wedc-switch__track::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	border-radius: 999px;
+	background: #ffffff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+	transition: transform 0.2s ease;
+}
+
+.wedc-switch input:checked + .wedc-switch__track {
+	background: var(--wedc-ui-accent);
+}
+
+.wedc-switch input:checked + .wedc-switch__track::after {
+	transform: translateX(16px);
+}
+
+.wedc-switch__label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #334155;
+}
+
+.wedc-switch__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.wedc-switch__text strong {
+	font-size: 13px;
+	color: #0f172a;
+}
+
+.wedc-switch__text small {
+	font-size: 12px;
+	color: var(--wedc-ui-muted);
+	line-height: 1.4;
+}
+
+.wedc-field--toggle-box {
+	justify-content: flex-end;
+}
+
+/* Weekend Day Pills */
+.wedc-day-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.wedc-day-pill {
+	position: relative;
+	cursor: pointer;
+}
+
+.wedc-day-pill input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.wedc-day-pill span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 52px;
+	padding: 7px 12px;
+	border-radius: 8px;
+	border: 1px solid #cbd5e1;
+	background: #ffffff;
+	font-size: 13px;
+	font-weight: 600;
+	color: #334155;
+	transition: all 0.15s ease;
+}
+
+.wedc-day-pill input:checked + span {
+	background: #f0fdfa;
+	border-color: var(--wedc-ui-accent);
+	color: var(--wedc-ui-accent);
+}
+
+/* Preset Radio Cards */
+.wedc-preset-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.wedc-preset-option {
+	position: relative;
+	cursor: pointer;
+}
+
+.wedc-preset-option input {
+	position: absolute;
+	opacity: 0;
+}
+
+.wedc-preset-card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	height: 100%;
+	padding: 14px;
+	border-radius: 10px;
+	border: 1.5px solid #e2e8f0;
+	background: #ffffff;
+	transition: all 0.15s ease;
+}
+
+.wedc-preset-card strong {
+	font-size: 13.5px;
+	color: #0f172a;
+}
+
+.wedc-preset-card small {
+	font-size: 12px;
+	color: var(--wedc-ui-muted);
+	line-height: 1.4;
+}
+
+.wedc-preset-option input:checked + .wedc-preset-card {
+	border-color: var(--wedc-ui-accent);
+	background: #f0fdfa;
+	box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+/* Color Picker & Swatches */
+.wedc-color-control {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.wedc-color-control input[type="color"] {
+	width: 40px;
+	height: 38px;
+	padding: 3px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	background: #ffffff;
+	cursor: pointer;
+}
+
+.wedc-field input.wedc-color-hex {
+	width: 88px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12.5px;
+	text-transform: uppercase;
+}
+
+.wedc-swatches {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.wedc-swatch {
+	width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	border: 2px solid #ffffff;
+	box-shadow: 0 0 0 1px #cbd5e1;
+	cursor: pointer;
+	padding: 0;
+	transition: transform 0.12s ease;
+}
+
+.wedc-swatch:hover {
+	transform: scale(1.14);
+}
+
+/* Shortcode Copy Box */
+.wedc-shortcode-box {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 16px;
+	border-radius: 10px;
+	background: #f8fafc;
+	border: 1px dashed #cbd5e1;
+}
+
+.wedc-shortcode-box strong {
+	display: block;
+	font-size: 13px;
+	color: #0f172a;
+}
+
+.wedc-shortcode-box p {
+	margin: 2px 0 0;
+	font-size: 12px;
+	color: var(--wedc-ui-muted);
+}
+
+.wedc-shortcode-copy {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wedc-shortcode-copy code {
+	padding: 6px 10px;
+	border-radius: 6px;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	font-size: 12.5px;
+	color: #0f172a;
+}
+
+.wedc-bottom-save {
+	display: flex;
+	justify-content: flex-end;
+}
+
+/* Right Column: Sticky Live Preview */
+.wedc-preview-column {
+	position: sticky;
+	top: 48px;
+}
+
+.wedc-preview-shell {
+	background: var(--wedc-ui-surface);
+	border: 1px solid var(--wedc-ui-border);
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+
+.wedc-preview-shell__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 12px 16px;
+	background: #f8fafc;
+	border-bottom: 1px solid var(--wedc-ui-border);
+}
+
+.wedc-preview-dots {
+	display: inline-flex;
+	gap: 6px;
+}
+
+.wedc-preview-dots i {
+	width: 9px;
+	height: 9px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	display: block;
+}
+
+.wedc-preview-shell__label {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #334155;
+}
+
+.wedc-preview-status {
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #dcfce7;
+	color: #166534;
+}
+
+.wedc-preview-status.is-paused {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+.wedc-preview-canvas {
+	padding: 22px 20px;
+	background: #ffffff;
+}
+
+.wedc-mock-product {
+	padding-bottom: 4px;
+}
+
+.wedc-mock-product__title {
+	font-size: 19px;
+	font-weight: 700;
+	color: #0f172a;
+	letter-spacing: -0.02em;
+}
+
+.wedc-mock-product__price {
+	margin-top: 4px;
+	font-size: 15px;
+	font-weight: 500;
+	color: #475569;
+}
+
+.wedc-mock-product__cta {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+.wedc-mock-qty {
+	width: 44px;
+	height: 38px;
+	border: 1px solid #cbd5e1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	color: #0f172a;
+}
+
+.wedc-mock-btn {
+	height: 38px;
+	padding: 0 22px;
+	background: #0f172a;
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.wedc-preview-hidden {
+	display: none !important;
+}
+
+.wedc-preview-note {
+	margin: 14px 0 0;
+	font-size: 11.5px;
+	color: var(--wedc-ui-muted);
+	line-height: 1.5;
+	text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+	.wedc-admin-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.wedc-preview-column {
+		position: static;
+		order: -1;
+	}
+}
+
+@media (max-width: 640px) {
+	.wedc-field-row--2,
+	.wedc-field-row--3,
+	.wedc-preset-grid {
+		grid-template-columns: 1fr;
+	}
+}

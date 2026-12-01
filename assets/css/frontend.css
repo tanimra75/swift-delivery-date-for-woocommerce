@@ -1,0 +1,327 @@
+/* Swift Delivery Date for WooCommerce — Scoped Frontend Styles (Minimal + Timeline) */
+
+.wedc-card {
+	--wedc-accent: #0f766e;
+	--wedc-accent-soft: #f0fdfa;
+	--wedc-accent-soft: color-mix(in srgb, var(--wedc-accent) 10%, #ffffff);
+	--wedc-accent-border: rgba(15, 118, 110, 0.18);
+	--wedc-accent-border: color-mix(in srgb, var(--wedc-accent) 24%, #ffffff);
+	--wedc-bg: #ffffff;
+	--wedc-border: #e2e8f0;
+	--wedc-track: #cbd5e1;
+	--wedc-text: #0f172a;
+	--wedc-muted: #64748b;
+	--wedc-radius: 12px;
+
+	box-sizing: border-box;
+	width: 100%;
+	margin: 18px 0;
+	padding: 16px;
+	background-color: var(--wedc-bg);
+	border: 1px solid var(--wedc-border);
+	border-radius: var(--wedc-radius);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+	font-family: inherit;
+	color: var(--wedc-text);
+	line-height: 1.45;
+	clear: both;
+}
+
+.wedc-card *,
+.wedc-card *::before,
+.wedc-card *::after {
+	box-sizing: border-box;
+}
+
+.wedc-card.wedc-is-hidden {
+	display: none !important;
+}
+
+/* ==========================================================================
+   Shared Countdown Pill
+   ========================================================================== */
+
+.wedc-card__countdown-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background-color: var(--wedc-accent-soft);
+	color: var(--wedc-accent);
+	font-size: 12px;
+	font-weight: 500;
+	border: 1px solid var(--wedc-accent-border);
+	white-space: nowrap;
+}
+
+.wedc-card__countdown-time {
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.wedc-card__pulse {
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background-color: var(--wedc-accent);
+	flex-shrink: 0;
+	animation: wedc-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes wedc-pulse {
+	0%, 100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.4;
+		transform: scale(0.8);
+	}
+}
+
+/* ==========================================================================
+   Preset 1: Minimal Card
+   ========================================================================== */
+
+.wedc-card__row {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.wedc-card__icon {
+	flex: 0 0 38px;
+	width: 38px;
+	height: 38px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+	color: var(--wedc-accent);
+	background-color: var(--wedc-accent-soft);
+	border: 1px solid var(--wedc-accent-border);
+}
+
+.wedc-card__content {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wedc-card__headline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px;
+	font-size: 14.5px;
+}
+
+.wedc-card__label {
+	color: var(--wedc-muted);
+	font-weight: 500;
+}
+
+.wedc-card__date {
+	color: var(--wedc-text);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.wedc-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-top: 6px;
+	font-size: 12.5px;
+	color: var(--wedc-muted);
+}
+
+.wedc-card__dispatch {
+	font-weight: 500;
+}
+
+/* ==========================================================================
+   Preset 2: 3-Step Visual Timeline Card
+   ========================================================================== */
+
+.wedc-timeline-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 12px;
+	padding-bottom: 14px;
+	margin-bottom: 16px;
+	border-bottom: 1px solid var(--wedc-border);
+}
+
+.wedc-timeline-header__title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--wedc-text);
+	letter-spacing: -0.01em;
+}
+
+.wedc-timeline-header__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	background-color: var(--wedc-accent);
+	flex-shrink: 0;
+}
+
+.wedc-timeline {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: start;
+	width: 100%;
+}
+
+.wedc-step {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: 0 6px;
+}
+
+/* Connecting horizontal track lines behind icons */
+.wedc-step::before,
+.wedc-step::after {
+	content: "";
+	position: absolute;
+	top: 19px;
+	height: 2px;
+	background-color: var(--wedc-track);
+	z-index: 0;
+}
+
+.wedc-step::before {
+	left: 0;
+	right: 50%;
+}
+
+.wedc-step::after {
+	left: 50%;
+	right: 0;
+}
+
+.wedc-step:first-child::before,
+.wedc-step:last-child::after {
+	display: none;
+}
+
+/* Active progress highlight from Step 1 to Step 2 */
+.wedc-step--active::after,
+.wedc-step--mid::before {
+	background-color: var(--wedc-accent);
+}
+
+/* Dashed line between Dispatched and Estimated Delivery */
+.wedc-step--mid::after,
+.wedc-step--final::before {
+	background: repeating-linear-gradient(
+		to right,
+		var(--wedc-track) 0 5px,
+		transparent 5px 9px
+	);
+}
+
+.wedc-step__icon {
+	position: relative;
+	z-index: 1;
+	width: 38px;
+	height: 38px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--wedc-accent-soft);
+	color: var(--wedc-accent);
+	border: 1.5px solid var(--wedc-accent-border);
+	margin-bottom: 8px;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wedc-step--active .wedc-step__icon {
+	background-color: var(--wedc-accent);
+	color: #ffffff;
+	border-color: var(--wedc-accent);
+	box-shadow: 0 0 0 4px var(--wedc-accent-soft);
+}
+
+.wedc-step--final .wedc-step__icon {
+	background-color: var(--wedc-bg);
+	border-color: var(--wedc-accent);
+	color: var(--wedc-accent);
+}
+
+.wedc-step__date {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--wedc-text);
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+}
+
+.wedc-step__date--highlight {
+	color: var(--wedc-accent);
+}
+
+.wedc-step__label {
+	margin-top: 2px;
+	font-size: 11.5px;
+	font-weight: 500;
+	color: var(--wedc-muted);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 480px) {
+	.wedc-card {
+		padding: 13px 12px;
+	}
+
+	.wedc-card__headline {
+		font-size: 14px;
+	}
+
+	.wedc-timeline-header {
+		padding-bottom: 12px;
+		margin-bottom: 14px;
+	}
+
+	.wedc-step {
+		padding: 0 3px;
+	}
+
+	.wedc-step::before,
+	.wedc-step::after {
+		top: 16px;
+	}
+
+	.wedc-step__icon {
+		width: 32px;
+		height: 32px;
+	}
+
+	.wedc-step__icon svg {
+		width: 15px;
+		height: 15px;
+	}
+
+	.wedc-step__date {
+		font-size: 12px;
+	}
+
+	.wedc-step__label {
+		font-size: 11px;
+	}
+}
