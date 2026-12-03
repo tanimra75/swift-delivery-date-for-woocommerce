@@ -1,17 +1,17 @@
 <?php
 /**
  * Plugin Name:       Swift Delivery Date for WooCommerce
- * Description:       Display accurate, cache-proof estimated delivery dates, visual timelines, and live order cut-off countdowns on WooCommerce product pages.
+ * Description:       Display accurate estimated delivery dates, visual shipping timelines, and live order cut-off countdowns on WooCommerce product pages.
  * Version:           1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.0
  * Author:            N M Tanim Rahman
- * Author URI:		  https://github.com/tanimra75
+ * Author URI:        https://github.com/tanimra75
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: 	  swift-delivery-date-for-woocommerce
+ * Text Domain:       swift-delivery-date-for-woocommerce
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -41,15 +41,28 @@ add_action(
 );
 
 /**
+ * Limit requirement notices to the Dashboard and Plugins screens.
+ */
+function wedc_is_notice_screen(): bool {
+	if ( ! function_exists( 'get_current_screen' ) ) {
+		return false;
+	}
+
+	$screen = get_current_screen();
+
+	return $screen && in_array( $screen->id, array( 'dashboard', 'plugins' ), true );
+}
+
+/**
  * Show admin notice if WooCommerce is missing or inactive.
  */
 function wedc_render_missing_woocommerce_notice(): void {
-	if ( ! current_user_can( 'activate_plugins' ) ) {
+	if ( ! current_user_can( 'activate_plugins' ) || ! wedc_is_notice_screen() ) {
 		return;
 	}
 
 	printf(
-		'<div class="notice notice-error"><p><strong>%1$s</strong> %2$s</p></div>',
+		'<div class="notice notice-error is-dismissible"><p><strong>%1$s</strong> %2$s</p></div>',
 		esc_html__( 'Swift Delivery Date for WooCommerce:', 'swift-delivery-date-for-woocommerce' ),
 		esc_html__( 'This plugin requires WooCommerce to be installed and active.', 'swift-delivery-date-for-woocommerce' )
 	);
@@ -59,12 +72,12 @@ function wedc_render_missing_woocommerce_notice(): void {
  * Show admin notice if PHP version is below 7.4.
  */
 function wedc_render_php_version_notice(): void {
-	if ( ! current_user_can( 'activate_plugins' ) ) {
+	if ( ! current_user_can( 'activate_plugins' ) || ! wedc_is_notice_screen() ) {
 		return;
 	}
 
 	printf(
-		'<div class="notice notice-error"><p><strong>%1$s</strong> %2$s</p></div>',
+		'<div class="notice notice-error is-dismissible"><p><strong>%1$s</strong> %2$s</p></div>',
 		esc_html__( 'Swift Delivery Date for WooCommerce:', 'swift-delivery-date-for-woocommerce' ),
 		esc_html__( 'This plugin requires PHP version 7.4 or higher.', 'swift-delivery-date-for-woocommerce' )
 	);
